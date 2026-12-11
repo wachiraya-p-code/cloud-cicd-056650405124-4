@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloudflare CI/CD Lab</title>
+  <style>
+    body { font-family: sans-serif; max-width: 700px; margin: 60px auto; padding: 24px; background: #f4f7fb; }
+    main { background: white; padding: 32px; border-radius: 16px; }
+    h1 { color: #f38020; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Cloudflare Pages CI/CD</h1>
+    <p>รายวิชา Cloud Computing</p>
+    <p>Version: <strong>1.0.0</strong></p>
+    <p id="status">กำลังตรวจสอบสถานะ API...</p>
+  </main>
+  <script>
+    fetch("/api/status")
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById("status").textContent =
+          `API: ${data.status} | Version: ${data.version}`;
+      })
+      .catch(() => {
+        document.getElementById("status").textContent = "API ยังไม่พร้อมใช้งาน";
+      });
+  </script>
+</body>
+</html>
